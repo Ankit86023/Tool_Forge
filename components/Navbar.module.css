@@ -1,0 +1,312 @@
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: rgba(10, 10, 10, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.logoIcon {
+  font-size: 22px;
+  line-height: 1;
+}
+
+.logoText {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.5px;
+}
+
+.logoText em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+.menu {
+  display: flex;
+  list-style: none;
+  gap: 4px;
+  flex: 1;
+}
+
+@media (max-width: 768px) {
+  .menu { display: none; }
+}
+
+.item {
+  position: relative;
+}
+
+.trigger {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-family: var(--font-mono);
+  color: var(--text-dim);
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: color 0.15s;
+  letter-spacing: 0.03em;
+}
+
+.trigger:hover {
+  color: var(--text);
+}
+
+.arrow {
+  font-size: 10px;
+  opacity: 0.5;
+}
+
+.dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--accent);
+  min-width: 220px;
+  padding: 12px 0;
+  animation: fadeDown 0.15s ease;
+}
+
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.dropLabel {
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0 16px 8px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 8px;
+}
+
+.dropList {
+  list-style: none;
+}
+
+.dropItem {
+  display: block;
+  padding: 7px 16px;
+  font-size: 13px;
+  color: var(--text-dim);
+  transition: all 0.12s;
+}
+
+.dropItem:hover {
+  color: var(--text);
+  background: var(--bg3);
+  padding-left: 20px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  .actions { display: none; }
+}
+
+.signIn {
+  font-size: 13px;
+  color: var(--text-dim);
+  transition: color 0.15s;
+  padding: 6px 10px;
+}
+
+.signIn:hover {
+  color: var(--text);
+}
+
+.cta {
+  font-size: 12px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--bg);
+  background: var(--accent);
+  padding: 7px 16px;
+  transition: all 0.15s;
+}
+
+.cta:hover {
+  background: var(--text);
+}
+
+/* Burger */
+.burger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  margin-left: auto;
+  padding: 8px;
+}
+
+@media (max-width: 768px) {
+  .burger { display: flex; }
+}
+
+.burger span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--text);
+  transition: 0.2s;
+}
+
+/* Mobile Drawer */
+.drawer {
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-height: calc(100vh - 60px);
+  overflow-y: auto;
+}
+
+.drawerSection {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.drawerLabel {
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 8px 0 6px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 4px;
+}
+
+.drawerItem {
+  display: block;
+  padding: 7px 8px;
+  font-size: 13px;
+  color: var(--text-dim);
+  transition: color 0.12s;
+}
+
+.drawerItem:hover {
+  color: var(--accent);
+}
+
+/* User menu */
+.userMenu { position: relative; }
+
+.avatarBtn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px 4px 4px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  transition: border-color 0.15s;
+}
+.avatarBtn:hover { border-color: var(--border-bright); }
+
+.avatarCircle {
+  width: 28px; height: 28px;
+  background: var(--accent);
+  color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-size: 12px; font-weight: 800;
+  flex-shrink: 0;
+}
+
+.userName { font-size: 13px; color: var(--text); }
+
+.userDropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--accent);
+  min-width: 210px;
+  padding: 12px 0 0;
+  animation: fadeDown 0.15s ease;
+  z-index: 200;
+}
+
+.userDropEmail {
+  font-size: 12px;
+  color: var(--text-dim);
+  padding: 0 16px 4px;
+  word-break: break-all;
+}
+
+.userDropPlan {
+  font-size: 11px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0 16px 10px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 6px;
+}
+
+.userDropItem {
+  display: block;
+  padding: 9px 16px;
+  font-size: 13px;
+  color: var(--text-dim);
+  cursor: pointer;
+  background: none;
+  border: none;
+  font-family: var(--font-mono);
+  transition: all 0.12s;
+  text-decoration: none;
+}
+
+.userDropItem:hover {
+  color: var(--text);
+  background: var(--bg3);
+}

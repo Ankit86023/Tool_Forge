@@ -1,0 +1,263 @@
+.page { padding-top: 60px; min-height: 100vh; }
+
+.hero {
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  padding: 48px 24px 40px;
+  text-align: center;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+  transition: color 0.15s;
+}
+.back:hover { color: var(--accent); }
+
+.category {
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  color: var(--text);
+  margin-bottom: 12px;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: var(--text-dim);
+  max-width: 480px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+.workspace {
+  max-width: 860px;
+  margin: 48px auto;
+  padding: 0 24px;
+}
+
+/* Drop zone */
+.dropzone {
+  border: 1.5px dashed var(--border-bright);
+  background: var(--card-bg);
+  padding: 56px 32px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+}
+.dropzone:hover, .dropzone.dragover {
+  border-color: var(--accent);
+  background: var(--bg3);
+}
+.dropzone input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+}
+.dropIcon { font-size: 40px; margin-bottom: 16px; display: block; }
+.dropTitle {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+.dropSub { font-size: 13px; color: var(--text-dim); }
+.dropFormats {
+  margin-top: 12px;
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+}
+
+/* File list */
+.fileList { margin-top: 24px; display: flex; flex-direction: column; gap: 8px; }
+.fileItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  padding: 12px 16px;
+}
+.fileName { flex: 1; font-size: 13px; color: var(--text); }
+.fileSize { font-size: 11px; color: var(--text-muted); }
+.fileRemove {
+  font-size: 18px;
+  color: var(--text-muted);
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0 4px;
+  transition: color 0.15s;
+  font-family: var(--font-mono);
+}
+.fileRemove:hover { color: var(--accent); }
+
+/* Controls panel */
+.controls {
+  margin-top: 28px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  padding: 28px;
+}
+.controlsTitle {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-dim);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.label { font-size: 13px; color: var(--text-dim); min-width: 110px; }
+.select, .input {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  padding: 8px 12px;
+  outline: none;
+  transition: border-color 0.15s;
+  -webkit-appearance: none;
+}
+.select:focus, .input:focus { border-color: var(--accent); }
+.select { min-width: 160px; cursor: pointer; }
+.input { min-width: 120px; }
+
+.range {
+  -webkit-appearance: none;
+  height: 3px;
+  background: var(--border-bright);
+  outline: none;
+  flex: 1;
+}
+.range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px; height: 16px;
+  background: var(--accent);
+  cursor: pointer;
+  border-radius: 50%;
+}
+
+.checkRow { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; cursor: pointer; }
+.checkRow input { accent-color: var(--accent); width: 14px; height: 14px; }
+.checkLabel { font-size: 13px; color: var(--text-dim); }
+
+/* Action button */
+.actionBtn {
+  display: block;
+  width: 100%;
+  margin-top: 28px;
+  padding: 16px;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-align: center;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.actionBtn:hover:not(:disabled) { background: var(--text); color: var(--bg); }
+.actionBtn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* Progress */
+.progress { margin-top: 20px; }
+.progressBar {
+  height: 3px;
+  background: var(--border);
+  margin-top: 8px;
+  overflow: hidden;
+}
+.progressFill {
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.3s;
+}
+.progressText { font-size: 12px; color: var(--text-dim); text-align: center; }
+
+/* Result */
+.result {
+  margin-top: 24px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--green);
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.resultInfo { font-size: 13px; color: var(--text-dim); }
+.resultName { font-size: 15px; color: var(--text); font-family: var(--font-display); font-weight: 700; margin-bottom: 4px; }
+.downloadBtn {
+  background: var(--green);
+  color: var(--bg);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 13px;
+  padding: 12px 24px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+  letter-spacing: 0.05em;
+}
+.downloadBtn:hover { background: var(--text); }
+
+/* Error */
+.error {
+  margin-top: 16px;
+  background: rgba(255,77,0,0.08);
+  border: 1px solid rgba(255,77,0,0.3);
+  border-left: 3px solid var(--accent);
+  padding: 14px 18px;
+  font-size: 13px;
+  color: var(--accent);
+}
+
+/* Info boxes */
+.infoGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  margin-top: 48px;
+}
+.infoBox { background: var(--card-bg); padding: 20px; }
+.infoBoxTitle { font-family: var(--font-display); font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+.infoBoxText { font-size: 12px; color: var(--text-muted); line-height: 1.6; }
